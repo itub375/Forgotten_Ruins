@@ -1,0 +1,25 @@
+{
+  "parent": "forgotten_ruins:ruins/kill_behemoth",
+  "display": {
+    "icon": {
+      "id": "minecraft:wither_skeleton_skull"
+    },
+    "title": {
+      "translate": "advancement.forgotten_ruins.ruins.kill_satan.title",
+      "fallback": "Gottes bester Krieger"
+    },
+    "description": {
+      "translate": "advancement.forgotten_ruins.ruins.kill_satan.desc",
+      "fallback": "Besiege Satan"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

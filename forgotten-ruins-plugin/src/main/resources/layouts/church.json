@@ -1,0 +1,432 @@
+{
+ "size": [
+  33,
+  58,
+  43
+ ],
+ "heart": [
+  13,
+  0,
+  19
+ ],
+ "sockets": [
+  {
+   "block": [
+    9,
+    3,
+    7
+   ],
+   "facing": [
+    0,
+    1
+   ],
+   "kind": "engel"
+  },
+  {
+   "block": [
+    17,
+    3,
+    7
+   ],
+   "facing": [
+    0,
+    1
+   ],
+   "kind": "teufel"
+  }
+ ],
+ "candles": [
+  [
+   8,
+   3,
+   6
+  ],
+  [
+   8,
+   3,
+   8
+  ],
+  [
+   10,
+   3,
+   6
+  ],
+  [
+   10,
+   3,
+   8
+  ],
+  [
+   7,
+   2,
+   7
+  ],
+  [
+   11,
+   2,
+   7
+  ],
+  [
+   9,
+   2,
+   5
+  ],
+  [
+   9,
+   2,
+   9
+  ],
+  [
+   16,
+   3,
+   6
+  ],
+  [
+   16,
+   3,
+   8
+  ],
+  [
+   18,
+   3,
+   6
+  ],
+  [
+   18,
+   3,
+   8
+  ],
+  [
+   15,
+   2,
+   7
+  ],
+  [
+   19,
+   2,
+   7
+  ],
+  [
+   17,
+   2,
+   5
+  ],
+  [
+   17,
+   2,
+   9
+  ]
+ ],
+ "smalls": [
+  {
+   "block": [
+    9,
+    20,
+    33
+   ],
+   "facing": [
+    0,
+    -1
+   ],
+   "kind": "engel"
+  },
+  {
+   "block": [
+    17,
+    20,
+    33
+   ],
+   "facing": [
+    0,
+    -1
+   ],
+   "kind": "engel"
+  },
+  {
+   "block": [
+    10,
+    11,
+    7
+   ],
+   "facing": [
+    0,
+    1
+   ],
+   "kind": "engel"
+  },
+  {
+   "block": [
+    16,
+    11,
+    7
+   ],
+   "facing": [
+    0,
+    1
+   ],
+   "kind": "engel"
+  },
+  {
+   "block": [
+    10,
+    11,
+    32
+   ],
+   "facing": [
+    0,
+    -1
+   ],
+   "kind": "teufel"
+  },
+  {
+   "block": [
+    16,
+    11,
+    32
+   ],
+   "facing": [
+    0,
+    -1
+   ],
+   "kind": "teufel"
+  }
+ ],
+ "chests": [
+  {
+   "pos": [
+    13,
+    20,
+    37
+   ],
+   "loot": "forgotten_ruins:chests/ruined_chapel",
+   "facing": [
+    0,
+    -1
+   ]
+  },
+  {
+   "pos": [
+    25,
+    20,
+    11
+   ],
+   "loot": "forgotten_ruins:chests/ruined_chapel",
+   "facing": [
+    -1,
+    0
+   ]
+  },
+  {
+   "pos": [
+    13,
+    11,
+    37
+   ],
+   "loot": "forgotten_ruins:chests/ruined_chapel_crypt",
+   "facing": [
+    0,
+    -1
+   ]
+  },
+  {
+   "pos": [
+    19,
+    11,
+    8
+   ],
+   "loot": "forgotten_ruins:chests/ruined_chapel_crypt",
+   "facing": [
+    -1,
+    0
+   ]
+  },
+  {
+   "pos": [
+    7,
+    11,
+    31
+   ],
+   "loot": "forgotten_ruins:chests/ruined_chapel_crypt",
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "pos": [
+    17,
+    2,
+    19
+   ],
+   "loot": "forgotten_ruins:chests/ruined_chapel_catacombs",
+   "facing": [
+    0,
+    -1
+   ]
+  },
+  {
+   "pos": [
+    6,
+    2,
+    29
+   ],
+   "loot": "forgotten_ruins:chests/ruined_chapel_catacombs",
+   "facing": [
+    0,
+    -1
+   ]
+  },
+  {
+   "pos": [
+    16,
+    2,
+    27
+   ],
+   "loot": "forgotten_ruins:chests/ruined_chapel_catacombs",
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "pos": [
+    19,
+    2,
+    37
+   ],
+   "loot": "forgotten_ruins:chests/ruined_chapel_catacombs",
+   "facing": [
+    0,
+    -1
+   ]
+  },
+  {
+   "pos": [
+    13,
+    2,
+    5
+   ],
+   "loot": "forgotten_ruins:chests/ruined_chapel_treasure",
+   "facing": [
+    0,
+    1
+   ]
+  }
+ ],
+ "bell": [
+  25,
+  48,
+  26
+ ],
+ "torches": [
+  {
+   "pos": [
+    23,
+    9,
+    24
+   ],
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "pos": [
+    23,
+    12,
+    28
+   ],
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "pos": [
+    23,
+    22,
+    24
+   ],
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "pos": [
+    26,
+    3,
+    30
+   ],
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "pos": [
+    27,
+    3,
+    28
+   ],
+   "facing": [
+    -1,
+    0
+   ]
+  },
+  {
+   "pos": [
+    27,
+    6,
+    24
+   ],
+   "facing": [
+    -1,
+    0
+   ]
+  },
+  {
+   "pos": [
+    27,
+    15,
+    28
+   ],
+   "facing": [
+    -1,
+    0
+   ]
+  },
+  {
+   "pos": [
+    27,
+    18,
+    24
+   ],
+   "facing": [
+    -1,
+    0
+   ]
+  },
+  {
+   "pos": [
+    27,
+    22,
+    28
+   ],
+   "facing": [
+    -1,
+    0
+   ]
+  }
+ ],
+ "cellar": {
+  "radius": 30,
+  "min_dy": 1,
+  "max_dy": 8
+ },
+ "terrain": {
+  "floor_y": 20,
+  "clear": 24,
+  "fill": 20
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "forgotten_ruins:ruins/devils",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "forgotten_ruins:trophy/teufel_v5"
+      }
+    },
+    "title": {
+      "translate": "advancement.forgotten_ruins.ruins.devil.malphas.title",
+      "fallback": "Malphas"
+    },
+    "description": {
+      "translate": "advancement.forgotten_ruins.ruins.devil.malphas.desc",
+      "fallback": "Sammle die Statue von Malphas"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

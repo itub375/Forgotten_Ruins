@@ -1,0 +1,190 @@
+{
+ "providers": [
+  {
+   "type": "space",
+   "advances": {
+    " ": 4
+   }
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/tinte/altaere_oberwelt.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue200"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/tinte/amon.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue201"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/tinte/asmoday.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue202"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/tinte/aym.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue203"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/tinte/azrael.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue204"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/tinte/behemoth.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue205"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/tinte/camael.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue206"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/tinte/focalor.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue207"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/tinte/friedhoefe_oberwelt.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue208"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/tinte/gabriel.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue209"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/tinte/jophiel.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue20a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/tinte/kirchen_oberwelt.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue20b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/tinte/kloster_oberwelt.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue20c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/tinte/malphas.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue20d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/tinte/michael.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue20e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/tinte/morax.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue20f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/tinte/ophaniel.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue210"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/tinte/raphael.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue211"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/tinte/satan.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue212"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/tinte/uriel.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue213"
+   ]
+  }
+ ]
+}

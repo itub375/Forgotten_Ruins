@@ -1,0 +1,28 @@
+{
+  "parent": "forgotten_ruins:codex/chapter7",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "forgotten_ruins:codex_page_hell"
+      }
+    },
+    "title": {
+      "translate": "codex.forgotten_ruins.page.satan.title",
+      "fallback": "Satan, Herrscher der Unterwelt"
+    },
+    "description": {
+      "translate": "advancement.forgotten_ruins.codex.page.satan.desc",
+      "fallback": "Seite im Codex, Kapitel 7"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+ "textures": {
+  "swirl": "forgotten_ruins:block/portal/hoellenbogen",
+  "particle": "forgotten_ruins:block/portal/hoellenbogen"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    7.95,
+    0
+   ],
+   "to": [
+    16,
+    8.05,
+    16
+   ],
+   "shade": false,
+   "light_emission": 15,
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#swirl"
+    },
+    "down": {
+     "uv": [
+      0,
+      16,
+      16,
+      0
+     ],
+     "texture": "#swirl"
+    }
+   }
+  }
+ ],
+ "display": {
+  "fixed": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

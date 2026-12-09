@@ -1,0 +1,13 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:font/blink.png",
+   "height": 256,
+   "ascent": 131,
+   "chars": [
+    ""
+   ]
+  }
+ ]
+}

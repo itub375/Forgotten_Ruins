@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "forgotten_ruins:nether_chapel",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 28,
+    "separation": 16,
+    "salt": 905117263
+  }
+}

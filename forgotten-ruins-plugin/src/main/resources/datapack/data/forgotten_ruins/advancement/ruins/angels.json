@@ -1,0 +1,28 @@
+{
+  "parent": "forgotten_ruins:ruins/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "forgotten_ruins:trophy/engel_v0"
+      }
+    },
+    "title": {
+      "translate": "advancement.forgotten_ruins.ruins.angels.title",
+      "fallback": "Gottesfürchtiger"
+    },
+    "description": {
+      "translate": "advancement.forgotten_ruins.ruins.angels.desc",
+      "fallback": "Sammle die Statuen aller Engel"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

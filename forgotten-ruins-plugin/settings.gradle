@@ -1,0 +1,6 @@
+plugins {
+    // laedt bei Bedarf automatisch ein JDK 25 fuer den Build herunter
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'forgotten_ruins'

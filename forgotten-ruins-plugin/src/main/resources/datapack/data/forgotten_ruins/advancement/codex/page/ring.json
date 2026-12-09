@@ -1,0 +1,28 @@
+{
+  "parent": "forgotten_ruins:codex/chapter4",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "forgotten_ruins:codex_page_heaven"
+      }
+    },
+    "title": {
+      "translate": "item.forgotten_ruins.reward.ring",
+      "fallback": "Ring des Ophaniel"
+    },
+    "description": {
+      "translate": "advancement.forgotten_ruins.codex.page.ring.desc",
+      "fallback": "Seite im Codex, Kapitel 4"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

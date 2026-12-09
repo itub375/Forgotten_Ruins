@@ -1,0 +1,28 @@
+{
+  "parent": "forgotten_ruins:codex/chapter5",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "forgotten_ruins:codex_page_hell"
+      }
+    },
+    "title": {
+      "translate": "enchantment.forgotten_ruins.beelzebubs_flies",
+      "fallback": "Beelzebubs Fliegen"
+    },
+    "description": {
+      "translate": "advancement.forgotten_ruins.codex.page.beelzebubs_fliegen.desc",
+      "fallback": "Seite im Codex, Kapitel 5"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

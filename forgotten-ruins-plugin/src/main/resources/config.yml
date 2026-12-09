@@ -1,0 +1,112 @@
+# Forgotten Ruins – Einstellungen
+
+# Stand dieser Datei. Ältere Dateien hebt das Plugin beim Start automatisch an (geänderte Standardwerte, neue Abschnitte).
+config-version: 12
+
+resource-pack:
+  # Wie das Ressourcenpaket zu den Spielern kommt:
+  #   self-host  Das Plugin stellt das Paket selbst über einen kleinen Webserver bereit (Port unten muss offen sein).
+  #   url        Das Paket liegt woanders (z. B. GitHub-Release, Dropbox-Direktlink). Es muss genau die mitgelieferte
+  #              Datei sein (plugins/ForgottenRuins/forgotten_ruins_resourcepack.zip), sonst passt die Prüfsumme nicht.
+  #   off        Plugin verschickt nichts (z. B. wenn server.properties das Paket schon setzt).
+  mode: self-host
+  url: ""
+  # Pflicht: Wer das Paket ablehnt, wird vom Server getrennt.
+  required: true
+  prompt: "Forgotten Ruins braucht dieses Ressourcenpaket für Statuen, Geräusche und Effekte."
+  self-host:
+    # Port des eingebauten Webservers
+    port: 8164
+    # Adresse, unter der Spieler den Server erreichen (IP oder Domain, ohne http:// und ohne Port).
+    # Leer = die server-ip aus server.properties, sonst "localhost" (geht nur für Tests auf demselben PC).
+    public-address: ""
+
+# Alle Spielwerte (Statuen, Diener, Bosse, Gegenstände, Beute, Countdowns) stehen seit 0.12 in der balance.yml.
+# Neu laden im Spiel: /fr reload
+
+# Platzierung der Orte (Kirche, Friedhof, Altar, Kloster).
+# Das Datapack legt nur das Raster fest (Abstände, Biome, /locate, Karten). Das Plugin sucht in jeder Rasterzelle die
+# flachste passende Stelle, passt das Gelände weich an und baut den Ort Chunk für Chunk mit. Stand: /fr plan
+structures:
+  # Orte entstehen mit der Weltgenerierung: Der Plan steht fest, bevor es einen Block gibt, und jeder neue Chunk baut
+  # seinen Ausschnitt (wie Dörfer). Nur in der Oberwelt und im ersten Nether; in anderen Welten entstehen keine.
+  # false = in dieser Welt entstehen keine neuen Orte (seit 0.36 gibt es kein altes Verfahren mehr als Ersatz).
+  nether-worldgen: true
+  overworld-worldgen: true
+  # S3: Abstand zu Wasser-Biomen (Meer, Fluss, Strand, Sumpf) um die Fläche; Kirche und Kloster dürfen mit "coast" trotzdem ans Wasser.
+  water-margin-church: 24
+  water-margin-other: 16
+  # Je Ort: Suchradius um die Rasterzelle, größte erlaubte Höhenspanne der Fläche (sonst kein Bau),
+  # Breite des Übergangs zum natürlichen Gelände (wächst mit dem Höhenunterschied, zwischen min und max).
+  church:                     # Kirche samt angebautem Friedhof
+    search-radius: 24
+    max-height-range: 12
+    terrain-margin-min: 5
+    terrain-margin-max: 20
+    # 0.32: wie das Kloster auch am Wasser (im Nether an der Lava): so viel der Fläche darf im Wasser liegen, so tief
+    # wird höchstens aufgefüllt; Unterbau und Stützmauer wie beim Kloster
+    coast: true
+    max-water-share: 0.35
+    max-fill-depth: 16
+  graveyard:
+    search-radius: 24
+    max-height-range: 10
+    terrain-margin-min: 4
+    terrain-margin-max: 14
+  shrine:                     # der Altar sitzt etwas tiefer im Gelände
+    search-radius: 20
+    max-height-range: 8
+    terrain-margin-min: 3
+    terrain-margin-max: 10
+  monastery:                  # Kloster (Phase 3): groß, sitzt etwas erhöht auf einem eingeebneten Sockel
+    search-radius: 40
+    max-height-range: 16      # Höhenspanne nur über trockenem Land gemessen
+    terrain-margin-min: 6
+    terrain-margin-max: 24
+    # 0.24 (Schritt 4): Höhe. Bodenhöhe = dieser Anteil des Landes liegt tiefer (0.5 = Mitte, 0.75 = eher oben), plus raise.
+    floor-percentile: 0.75
+    raise: 1
+    # Küste und Seen: true = das Kloster darf ans Wasser, Wasser in der Fläche wird aufgefüllt (Strand, Kaimauer).
+    coast: true
+    max-water-share: 0.35     # höchstens dieser Anteil der Fläche darf im Wasser liegen
+    max-fill-depth: 24        # tiefer darf der Grund (auch Meeresgrund) nicht unter dem Klosterboden liegen
+    # Stützmauer am Rand, wo das Gelände mindestens so tief abfällt (0 = aus); höher wird sie nicht,
+    # darunter läuft eine Böschung weiter.
+    retaining-wall-min: 5
+    retaining-wall-max: 10
+    # 0.24.1: Höhlen, Grundwasser und Lava unter dem Kloster und unter dem angepassten Gelände ringsum mit Stein füllen,
+    # bis so viele Blöcke unter den tiefsten Keller (Bossraum). 0 = nur den Unterbau. Sonst spawnen darunter Monster.
+    cave-fill-depth: 12
+
+# Himmel und Hölle (Phase 6). Beide Welten legt das Plugin beim Start an bzw. lädt sie.
+# Änderungen an Form und Größe gelten nur für noch nicht erzeugte Chunks: zum Ausprobieren den Welt-Ordner löschen.
+dimensions:
+  enabled: true
+  ambient-particles: true     # Lichtfunken im Himmel, Asche und Glut in der Hölle (nur für Spieler dort)
+  heaven:
+    world-name: forgotten_ruins_heaven2   # 0.13: neue, größere Welt (bis 0.12: forgotten_ruins_heaven)
+    size: 600                 # Weltgrenze (Kantenlänge in Blöcken, Mitte 0 0)
+    island-radius: 270        # mittlerer Radius der Insel
+    island-height: 100        # Höhe der Wiese
+    fall-death-y: 60          # wer darunter ohne Boden unter sich fällt, stirbt sofort und verliert alles
+    time: 6000                # Tageszeit, die immer gilt (6000 = Mittag)
+    biome: forgotten_ruins:himmel   # TP5 (0.75): eigenes Biom (hellblau mit Goldschimmer, Lichtfunken, türkises Wasser)
+  hell:
+    world-name: forgotten_ruins_hell2     # 0.13: neue, größere Welt (bis 0.12: forgotten_ruins_hell)
+    size: 600                 # Weltgrenze = Außenkante der Mauern
+    floor-height: 48          # Höhe des Kesselbodens
+    wall-height: 150          # Höhe der Randmauern
+    biome: forgotten_ruins:hoelle   # TP5 (0.75): eigenes Biom (tiefroter Nebel, Asche, Grollen)
+
+# Himmelstor und Höllentor (Phase 6.1): je ein Tempel pro Server in der Hauptwelt.
+# Die Lage wird einmal ausgewürfelt und in gates.json gespeichert: beim Höllentor beim ersten Start,
+# beim Himmelstor (seit 0.28) erst, wenn die erste Karte zu ihm entsteht (Michael).
+gates:
+  # Beide Tore entstehen mit der ersten Karte zu ihnen. Himmelstor in der Oberwelt, Höllentor (seit 0.37) im Nether.
+  min-distance: 2000          # Abstand zum Weltspawn (Blöcke); im Nether durch 8 (250) ...
+  max-distance: 5000          # ... höchstens so weit (Nether: 625)
+  separation: 1500            # Himmelstor mindestens so weit von einem Höllentor in derselben Welt (nur noch alte Welten)
+  dry-radius: 48              # Himmelstor: im Umkreis darf kein Meer, Fluss, Strand oder Sumpf liegen (S3)
+  bed-distance: 500           # Himmelstor (seit 0.28): so weit weg von jedem Bett eines Spielers (TO1)
+  crumble-on-defeat: false    # 0.48: false = nach einer Niederlage gegen Ophaniel/Satan bleiben Torstatuen und Portal;
+                              #       true = wie früher: Portal erlischt, alle Torstatuen zerfallen

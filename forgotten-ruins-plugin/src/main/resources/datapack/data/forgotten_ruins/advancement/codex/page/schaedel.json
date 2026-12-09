@@ -1,0 +1,28 @@
+{
+  "parent": "forgotten_ruins:codex/chapter7",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "forgotten_ruins:codex_page_hell"
+      }
+    },
+    "title": {
+      "translate": "item.forgotten_ruins.reward.skull",
+      "fallback": "Schädel des Satans"
+    },
+    "description": {
+      "translate": "advancement.forgotten_ruins.codex.page.schaedel.desc",
+      "fallback": "Seite im Codex, Kapitel 7"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
