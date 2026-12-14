@@ -1,0 +1,28 @@
+{
+  "parent": "forgotten_ruins:codex/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "forgotten_ruins:codex_page_hell"
+      }
+    },
+    "title": {
+      "translate": "codex.forgotten_ruins.chapter.devils_despair",
+      "fallback": "Verzweiflung des Teufels"
+    },
+    "description": {
+      "translate": "advancement.forgotten_ruins.codex.chapter5.desc",
+      "fallback": "Kapitel 5"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

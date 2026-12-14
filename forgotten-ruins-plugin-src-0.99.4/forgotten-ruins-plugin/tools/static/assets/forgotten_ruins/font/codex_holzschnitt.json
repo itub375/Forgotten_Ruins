@@ -1,0 +1,28 @@
+{
+ "providers": [
+  {
+   "type": "space",
+   "advances": {
+    " ": 4
+   }
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/holzschnitt/behemoth.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue200"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/holzschnitt/michael.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue201"
+   ]
+  }
+ ]
+}

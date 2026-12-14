@@ -1,0 +1,28 @@
+{
+  "parent": "forgotten_ruins:ruins/find_monastery",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword",
+      "components": {
+        "minecraft:item_model": "forgotten_ruins:angel_sword"
+      }
+    },
+    "title": {
+      "translate": "advancement.forgotten_ruins.ruins.kill_michael.title",
+      "fallback": "Flügelstutzer"
+    },
+    "description": {
+      "translate": "advancement.forgotten_ruins.ruins.kill_michael.desc",
+      "fallback": "Besiege Michael"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

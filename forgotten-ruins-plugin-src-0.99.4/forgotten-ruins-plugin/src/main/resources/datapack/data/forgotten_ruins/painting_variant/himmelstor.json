@@ -1,0 +1,15 @@
+{
+  "asset_id": "forgotten_ruins:himmelstor",
+  "width": 9,
+  "height": 7,
+  "title": {
+    "translate": "painting.forgotten_ruins.himmelstor.title",
+    "fallback": "Das Himmelstor",
+    "color": "yellow"
+  },
+  "author": {
+    "translate": "painting.forgotten_ruins.himmelstor.author",
+    "fallback": "Ein unbekannter Mönch",
+    "color": "gray"
+  }
+}

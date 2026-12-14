@@ -1,0 +1,25 @@
+{
+  "parent": "forgotten_ruins:ruins/find_graveyard",
+  "display": {
+    "icon": {
+      "id": "minecraft:bell"
+    },
+    "title": {
+      "translate": "advancement.forgotten_ruins.ruins.find_church.title",
+      "fallback": "Beichtstuhl"
+    },
+    "description": {
+      "translate": "advancement.forgotten_ruins.ruins.find_church.desc",
+      "fallback": "Finde eine Kirche"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

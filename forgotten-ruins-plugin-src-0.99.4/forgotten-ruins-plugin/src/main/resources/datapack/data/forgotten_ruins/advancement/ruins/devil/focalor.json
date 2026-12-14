@@ -1,0 +1,28 @@
+{
+  "parent": "forgotten_ruins:ruins/devils",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "forgotten_ruins:trophy/teufel_v3"
+      }
+    },
+    "title": {
+      "translate": "advancement.forgotten_ruins.ruins.devil.focalor.title",
+      "fallback": "Focalor"
+    },
+    "description": {
+      "translate": "advancement.forgotten_ruins.ruins.devil.focalor.desc",
+      "fallback": "Sammle die Statue von Focalor"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
