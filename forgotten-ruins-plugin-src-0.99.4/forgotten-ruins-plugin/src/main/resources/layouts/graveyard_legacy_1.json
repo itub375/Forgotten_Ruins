@@ -1,0 +1,129 @@
+{
+ "size": [
+  23,
+  12,
+  23
+ ],
+ "heart": [
+  11,
+  0,
+  11
+ ],
+ "variant_marker": [
+  12,
+  0,
+  11
+ ],
+ "sockets": [
+  {
+   "block": [
+    11,
+    2,
+    4
+   ],
+   "facing": [
+    0,
+    1
+   ]
+  }
+ ],
+ "candles": [
+  [
+   10,
+   2,
+   3
+  ],
+  [
+   10,
+   2,
+   4
+  ],
+  [
+   10,
+   2,
+   5
+  ],
+  [
+   11,
+   2,
+   3
+  ],
+  [
+   11,
+   2,
+   5
+  ],
+  [
+   12,
+   2,
+   3
+  ],
+  [
+   12,
+   2,
+   4
+  ],
+  [
+   12,
+   2,
+   5
+  ]
+ ],
+ "chests": [
+  {
+   "pos": [
+    19,
+    1,
+    19
+   ],
+   "loot": "forgotten_ruins:chests/forgotten_graveyard",
+   "facing": [
+    0,
+    -1
+   ]
+  }
+ ],
+ "smalls": [
+  {
+   "block": [
+    5,
+    2,
+    5
+   ],
+   "facing": [
+    0,
+    1
+   ],
+   "kind": "engel"
+  },
+  {
+   "block": [
+    17,
+    2,
+    5
+   ],
+   "facing": [
+    0,
+    1
+   ],
+   "kind": "teufel"
+  },
+  {
+   "block": [
+    11,
+    2,
+    13
+   ],
+   "facing": [
+    0,
+    1
+   ],
+   "kind": "engel"
+  }
+ ],
+ "terrain": {
+  "floor_y": 2,
+  "clear": 10,
+  "fill": 8
+ }
+}

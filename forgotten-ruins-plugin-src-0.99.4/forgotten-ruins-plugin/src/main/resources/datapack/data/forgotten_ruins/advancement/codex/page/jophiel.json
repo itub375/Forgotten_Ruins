@@ -1,0 +1,27 @@
+{
+  "parent": "forgotten_ruins:codex/chapter3",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "forgotten_ruins:codex_page_heaven"
+      }
+    },
+    "title": {
+      "text": "Jophiel"
+    },
+    "description": {
+      "translate": "advancement.forgotten_ruins.codex.page.jophiel.desc",
+      "fallback": "Seite im Codex, Kapitel 3"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

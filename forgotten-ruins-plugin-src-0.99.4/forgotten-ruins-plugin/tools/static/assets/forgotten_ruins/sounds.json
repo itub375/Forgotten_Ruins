@@ -1,0 +1,267 @@
+{
+  "statue.move": {
+    "subtitle": "subtitles.forgotten_ruins.statue.move",
+    "sounds": [
+      {
+        "name": "forgotten_ruins:statue/move1"
+      },
+      {
+        "name": "forgotten_ruins:statue/move2"
+      },
+      {
+        "name": "forgotten_ruins:statue/move3"
+      }
+    ]
+  },
+  "statue.whisper": {
+    "subtitle": "subtitles.forgotten_ruins.statue.whisper",
+    "sounds": [
+      {
+        "name": "forgotten_ruins:statue/whisper1"
+      },
+      {
+        "name": "forgotten_ruins:statue/whisper2"
+      },
+      {
+        "name": "forgotten_ruins:statue/whisper3"
+      }
+    ]
+  },
+  "statue.teleport": {
+    "subtitle": "subtitles.forgotten_ruins.statue.teleport",
+    "sounds": [
+      {
+        "name": "forgotten_ruins:statue/teleport1"
+      }
+    ]
+  },
+  "statue.kill": {
+    "subtitle": "subtitles.forgotten_ruins.statue.kill",
+    "sounds": [
+      {
+        "name": "forgotten_ruins:statue/kill1"
+      }
+    ]
+  },
+  "statue.vanish": {
+    "subtitle": "subtitles.forgotten_ruins.statue.vanish",
+    "sounds": [
+      {
+        "name": "forgotten_ruins:statue/vanish1"
+      }
+    ]
+  },
+  "statue.awaken": {
+    "subtitle": "subtitles.forgotten_ruins.statue.awaken",
+    "sounds": [
+      {
+        "name": "forgotten_ruins:statue/awaken1"
+      }
+    ]
+  },
+  "statue.immune": {
+    "subtitle": "subtitles.forgotten_ruins.statue.immune",
+    "sounds": [
+      {
+        "name": "forgotten_ruins:statue/immune1"
+      }
+    ]
+  },
+  "church.stir": {
+    "subtitle": "subtitles.forgotten_ruins.church.stir",
+    "sounds": [
+      {
+        "name": "forgotten_ruins:statue/stir1"
+      }
+    ]
+  },
+  "dimension.heaven.intro": {
+    "subtitle": "subtitles.forgotten_ruins.dimension.heaven.intro",
+    "sounds": [
+      {
+        "name": "forgotten_ruins:dimension/heaven_intro"
+      }
+    ]
+  },
+  "dimension.hell.intro": {
+    "subtitle": "subtitles.forgotten_ruins.dimension.hell.intro",
+    "sounds": [
+      {
+        "name": "forgotten_ruins:dimension/hell_intro"
+      }
+    ]
+  },
+  "crowd.cheer": {
+    "subtitle": "subtitles.forgotten_ruins.crowd.cheer",
+    "sounds": [
+      {
+        "name": "forgotten_ruins:crowd/cheer1",
+        "stream": true
+      },
+      {
+        "name": "forgotten_ruins:crowd/cheer2",
+        "stream": true
+      },
+      {
+        "name": "forgotten_ruins:crowd/cheer3",
+        "stream": true
+      },
+      {
+        "name": "forgotten_ruins:crowd/cheer4",
+        "stream": true
+      },
+      {
+        "name": "forgotten_ruins:crowd/cheer5",
+        "stream": true
+      },
+      {
+        "name": "forgotten_ruins:crowd/cheer6",
+        "stream": true
+      },
+      {
+        "name": "forgotten_ruins:crowd/cheer7",
+        "stream": true
+      }
+    ]
+  },
+  "crowd.boo": {
+    "subtitle": "subtitles.forgotten_ruins.crowd.boo",
+    "sounds": [
+      {
+        "name": "forgotten_ruins:crowd/boo1",
+        "stream": true
+      },
+      {
+        "name": "forgotten_ruins:crowd/boo2",
+        "stream": true
+      },
+      {
+        "name": "forgotten_ruins:crowd/boo3",
+        "stream": true
+      },
+      {
+        "name": "forgotten_ruins:crowd/boo4",
+        "stream": true
+      },
+      {
+        "name": "forgotten_ruins:crowd/boo5",
+        "stream": true
+      }
+    ]
+  },
+  "crowd.murmur": {
+    "subtitle": "subtitles.forgotten_ruins.crowd.murmur",
+    "sounds": [
+      {
+        "name": "forgotten_ruins:crowd/murmur1",
+        "stream": true
+      },
+      {
+        "name": "forgotten_ruins:crowd/murmur2",
+        "stream": true
+      },
+      {
+        "name": "forgotten_ruins:crowd/murmur3",
+        "stream": true
+      },
+      {
+        "name": "forgotten_ruins:crowd/murmur4",
+        "stream": true
+      },
+      {
+        "name": "forgotten_ruins:crowd/murmur5",
+        "stream": true
+      },
+      {
+        "name": "forgotten_ruins:crowd/murmur6",
+        "stream": true
+      }
+    ]
+  },
+  "crowd.shout": {
+    "subtitle": "subtitles.forgotten_ruins.crowd.shout",
+    "sounds": [
+      {
+        "name": "forgotten_ruins:crowd/shout1",
+        "stream": true
+      },
+      {
+        "name": "forgotten_ruins:crowd/shout2",
+        "stream": true
+      },
+      {
+        "name": "forgotten_ruins:crowd/shout3",
+        "stream": true
+      }
+    ]
+  },
+  "boss.locust.chirp": {
+    "subtitle": "subtitles.forgotten_ruins.boss.locust.chirp",
+    "sounds": [
+      {
+        "name": "forgotten_ruins:boss/zirpen1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "forgotten_ruins:boss/zirpen2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "forgotten_ruins:boss/zirpen3",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "forgotten_ruins:boss/zirpen4",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "boss.lightning.zap": {
+    "subtitle": "subtitles.forgotten_ruins.boss.lightning.zap",
+    "sounds": [
+      "forgotten_ruins:boss/zap1",
+      "forgotten_ruins:boss/zap2",
+      "forgotten_ruins:boss/zap3",
+      "forgotten_ruins:boss/zap4"
+    ]
+  },
+  "boss.lightning.buzz": {
+    "subtitle": "subtitles.forgotten_ruins.boss.lightning.buzz",
+    "sounds": [
+      "forgotten_ruins:boss/brummen1",
+      "forgotten_ruins:boss/brummen2"
+    ]
+  },
+  "boss.lightning.shock": {
+    "subtitle": "subtitles.forgotten_ruins.boss.lightning.shock",
+    "sounds": [
+      "forgotten_ruins:boss/schlag1",
+      "forgotten_ruins:boss/schlag2",
+      "forgotten_ruins:boss/schlag3"
+    ]
+  },
+  "music.ophaniel_phase1": {
+    "sounds": [
+      {
+        "name": "forgotten_ruins:music/ophaniel_phase1",
+        "stream": true
+      }
+    ]
+  },
+  "music.ophaniel_phase2": {
+    "sounds": [
+      {
+        "name": "forgotten_ruins:music/ophaniel_phase2",
+        "stream": true
+      }
+    ]
+  },
+  "music.ophaniel_phase3": {
+    "sounds": [
+      {
+        "name": "forgotten_ruins:music/ophaniel_phase3",
+        "stream": true
+      }
+    ]
+  }
+}

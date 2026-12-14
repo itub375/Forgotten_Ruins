@@ -1,0 +1,55 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "forgotten_ruins:forgotten_graveyard_0",
+        "projection": "rigid",
+        "processors": "forgotten_ruins:forgotten_graveyard_decay",
+        "override_liquid_settings": "ignore_waterlogging"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "forgotten_ruins:forgotten_graveyard_1",
+        "projection": "rigid",
+        "processors": "forgotten_ruins:forgotten_graveyard_decay",
+        "override_liquid_settings": "ignore_waterlogging"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "forgotten_ruins:forgotten_graveyard_2",
+        "projection": "rigid",
+        "processors": "forgotten_ruins:forgotten_graveyard_decay",
+        "override_liquid_settings": "ignore_waterlogging"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "forgotten_ruins:forgotten_graveyard_3",
+        "projection": "rigid",
+        "processors": "forgotten_ruins:forgotten_graveyard_decay",
+        "override_liquid_settings": "ignore_waterlogging"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "forgotten_ruins:forgotten_graveyard_4",
+        "projection": "rigid",
+        "processors": "forgotten_ruins:forgotten_graveyard_decay",
+        "override_liquid_settings": "ignore_waterlogging"
+      }
+    }
+  ]
+}

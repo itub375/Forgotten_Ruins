@@ -1,0 +1,314 @@
+# Forgotten Ruins – Einstellungen
+
+# Stand dieser Datei. Ältere Dateien hebt das Plugin beim Start automatisch an (geänderte Standardwerte, neue Abschnitte).
+config-version: 10
+
+resource-pack:
+  # Wie das Ressourcenpaket zu den Spielern kommt:
+  #   self-host  Das Plugin stellt das Paket selbst über einen kleinen Webserver bereit (Port unten muss offen sein).
+  #   url        Das Paket liegt woanders (z. B. GitHub-Release, Dropbox-Direktlink). Es muss genau die mitgelieferte
+  #              Datei sein (plugins/ForgottenRuins/forgotten_ruins_resourcepack.zip), sonst passt die Prüfsumme nicht.
+  #   off        Plugin verschickt nichts (z. B. wenn server.properties das Paket schon setzt).
+  mode: self-host
+  url: ""
+  # Pflicht: Wer das Paket ablehnt, wird vom Server getrennt.
+  required: true
+  prompt: "Forgotten Ruins braucht dieses Ressourcenpaket für Statuen, Geräusche und Effekte."
+  self-host:
+    # Port des eingebauten Webservers
+    port: 8164
+    # Adresse, unter der Spieler den Server erreichen (IP oder Domain, ohne http:// und ohne Port).
+    # Leer = die server-ip aus server.properties, sonst "localhost" (geht nur für Tests auf demselben PC).
+    public-address: ""
+
+# Kampf, Beute und Gegenstände (Phase 2). Fehlende Werte nehmen den Standard.
+balance:
+  # So lange macht ein Wurftrank des Zerfalls getroffene Statuen verwundbar (Sekunden).
+  decay-seconds: 120
+  # Spitzhacke gegen Statuen: pickaxe-multiplier × Angriffsschaden der Spitzhacke + Effizienzstufe.
+  # Diamant mit Effizienz III: 1,5 × 5 + 3 = 10,5 → 8 volle Schläge für 80 Leben.
+  pickaxe-multiplier: 1.5
+  # Alle anderen Waffen (auch Bögen, Dreizack, Schwert, Axt) gegen Statuen: Anteil am normalen Schaden.
+  other-weapon-factor: 0.25
+  # Getötete mittlere Statue: Chance auf die Trophäe, sonst die Waffe der Figur (Schwert bzw. Axt).
+  totem-drop-chance: 0.85
+  # Heilige Glocke: Dauer (Sekunden), einmal benutzbar.
+  holy-bell-seconds: 60
+  # Stumpfes Schwert des Engels: Bonus gegen feindliche Mobs (0.5 = +50 %), Angriffsschaden und -geschwindigkeit.
+  angel-sword-bonus: 0.5
+  angel-sword-damage: 7
+  angel-sword-speed: 1.0
+  # Schwert und Axt lassen sich verzaubern (Zaubertisch, Amboss), aber nie mit diesen Verzauberungen.
+  # Reparieren: im Amboss mit einer Trophäe (Engels- oder Teufelsstatue, volle Reparatur) oder wie üblich mit Eisen.
+  blocked-enchantments:
+    - minecraft:mending
+  # Leichte Axt des Teufels: so lange brennt ein Getroffener (Sekunden).
+  devil-axe-fire-seconds: 4
+  # Blutsauger Stufe I–V: Anteil des Schadens, der als Leben zurückkommt (Prozent).
+  bloodsucker-percent: [2.5, 5, 10, 15, 20]
+  loot:
+    # Wurftrank des Zerfalls: Chance je Truhe im Erdgeschoss und in der Gruft, höchstens so viele pro Kirche
+    # (zählt bis zum nächsten Nachfüllen).
+    decay-potion-chance-church: 0.20
+    decay-potion-max-per-church: 2
+    decay-potion-chance-shrine: 0.15
+    # Heilige Glocke in der guten Truhe bei den Statuen.
+    holy-bell-chance: 0.05
+    # Schutz Gabriels / Beelzebubs Fliegen: je diese Chance pro Ort und Nachfüllen, höchstens ein Buch pro Ort.
+    holy-enchantment-chance: 0.10
+    # Obergrenzen je Ebene und Ort (über alle Truhen dieser Ebene zusammen, bis zum nächsten Nachfüllen).
+    caps:
+      ruined_chapel:            # Kirche, Erdgeschoss (2 Truhen)
+        golden-apples: 1
+        diamonds: 1
+      ruined_chapel_crypt:      # Kirche, Gruft (3 Truhen)
+        golden-apples: 1
+        diamonds: 2
+      ruined_chapel_catacombs:  # Kirche, Katakomben (4 Truhen)
+        golden-apples: 2
+        diamonds: 5
+      forgotten_graveyard:      # Friedhof (2–3 Truhen)
+        golden-apples: 1
+        diamonds: 1
+
+# Totems: die Trophäen (Engels- und Teufelsstatue) wirken in der linken ODER rechten Hand.
+totems:
+  uses: 3                       # so oft wirkt ein Totem, danach zerbricht es
+  angel:                        # Engelstotem: einmal kein Fallschaden
+    cooldown-seconds: 180
+    min-damage: 4               # erst ab diesem Fallschaden (2 Herzen) wird eine Ladung verbraucht
+    fall-reduction: 0.30        # während der Abklingzeit (und bei kleineren Stürzen): so viel weniger Fallschaden
+  devil:                        # Teufelstotem: bei Feuer oder Lava Feuerresistenz, damit man durch Lava schwimmen kann
+    cooldown-seconds: 240
+    fire-resistance-seconds: 30
+    fire-reduction: 0.25        # während der Abklingzeit: so viel weniger Feuerschaden
+
+# Verzauberungen Schutz Gabriels (Schild) und Beelzebubs Fliegen (Bogen), je Stufe I.
+enchantments:
+  gabriel:
+    potion-factor: 0.5          # schädliche Tränke wirken nur halb so lange bzw. halb so stark
+    heal-amount: 2              # 2 = ein Herz ...
+    heal-interval-seconds: 2    # ... alle 2 Sekunden
+    combat-seconds: 6           # solange man so lange weder Schaden nimmt noch austeilt (sonst „im Kampf“)
+  beelzebub:
+    damage: 6                   # 3 Herzen ...
+    seconds: 6                  # ... über 6 Sekunden
+
+# Fähigkeiten der mittleren Statuen (Phase 3). Gelten nur, solange eine Statue wach ist (jagt, kein Tageslicht).
+abilities:
+  # Abbaulähmung für das Ziel (in diesem Umkreis) und für alle in der Kirche, solange dort gejagt wird.
+  mining-fatigue:
+    enabled: true
+    level: 1
+    radius: 32
+  # Teufel: ruft Skelette in die Nähe des Ziels, aber nur, wenn ihn gerade niemand ansieht.
+  devil-skeletons:
+    enabled: true
+    min-seconds: 20
+    max-seconds: 30
+    per-call: 2         # 1 bis so viele pro Ruf
+    max-alive: 2        # höchstens so viele gleichzeitig pro Teufel
+  # Engel: schießt Lichtbälle aufs Ziel, aber nur, wenn ihn gerade niemand ansieht und er freie Sicht hat.
+  angel-light-balls:
+    enabled: true
+    min-seconds: 5
+    max-seconds: 8
+    damage: 4           # 2 Herzen, dazu kurz Langsamkeit II und 5 s Leuchten
+    range: 24
+    speed: 0.15         # Blöcke pro Tick (3 pro Sekunde), man kann gut ausweichen
+  # Präsenz: wacher Engel leuchtet (auch im Dunkeln sichtbar), wacher Teufel wird schwarz mit Rauch und Asche.
+  presence: true
+
+# Kleine Statuen (Phase 4): Einstiegsgegner, verkleinerte Engel und Teufel.
+small-statues:
+  health: 20
+  hitbox-scale: 0.7           # Trefferbox (die Figuren selbst sind eigene, kleinere Modelle)
+  touch-damage: 3             # Berührung kratzt nur (Rüstung hilft), und nur, wenn gerade niemand hinsieht
+  touch-reach: 0.5
+  touch-cooldown-seconds: 3
+  give-up-distance: 20        # ab hier gibt sie auf und läuft zu ihrem Platz zurück (kein Teleport)
+  activation-seconds: 10      # so lange muss man in der Kirche sein, bis kleine Statuen wach werden
+  wake-radius: 12             # ... und so nah (auf demselben Stockwerk) muss man ihnen dann kommen
+  other-weapon-factor: 0.5    # Waffen außer der Spitzhacke: halber Schaden. Kein Zerfallstrank nötig.
+  decay-potion-drop-chance: 0.25
+  decay-damage-multiplier: 2.0  # mit Wurftrank des Zerfalls nehmen kleine Statuen so viel mehr Schaden
+
+# Himmel und Hölle (Phase 6). Beide Welten legt das Plugin beim Start an bzw. lädt sie.
+# Änderungen an Form und Größe gelten nur für noch nicht erzeugte Chunks: zum Ausprobieren den Welt-Ordner löschen.
+dimensions:
+  enabled: true
+  ambient-particles: true     # Lichtfunken im Himmel, Asche und Glut in der Hölle (nur für Spieler dort)
+  heaven:
+    world-name: forgotten_ruins_heaven
+    size: 320                 # Weltgrenze (Kantenlänge in Blöcken, Mitte 0 0)
+    island-radius: 135        # mittlerer Radius der Insel
+    island-height: 100        # Höhe der Wiese
+    fall-death-y: 60          # wer darunter ohne Boden unter sich fällt, stirbt sofort und verliert alles
+    time: 6000                # Tageszeit, die immer gilt (6000 = Mittag)
+    biome: minecraft:cherry_grove
+  hell:
+    world-name: forgotten_ruins_hell
+    size: 300                 # Weltgrenze = Außenkante der Mauern
+    floor-height: 48          # Höhe des Kesselbodens
+    wall-height: 150          # Höhe der Randmauern
+    biome: minecraft:crimson_forest
+
+# Himmelstor und Höllentor (Phase 6.1): je ein Tempel pro Server in der Hauptwelt.
+# Die Lage wird beim ersten Start einmal ausgewürfelt und in gates.json gespeichert.
+gates:
+  min-distance: 2000          # Abstand zum Weltspawn (Blöcke) ...
+  max-distance: 5000          # ... höchstens so weit
+  separation: 1500            # Höllentor mindestens so weit vom Himmelstor
+  map-chance: 0.10            # Chance je Kirchentruhe auf eine Karte zu einem der beiden Tore
+
+# Diener (Phase 6.3): lebendige Engel und Teufel, die in den Wellen der Bosskämpfe erscheinen.
+# Sie erstarren nicht, wenn man sie ansieht, und normale Waffen verwunden sie (kein Zerfallstrank nötig).
+servants:
+  health: 50                  # 25 Herzen
+  speed: 0.27                 # Laufgeschwindigkeit (Zombie: 0.23)
+  scale: 0.8                  # Größe der Figur im Vergleich zu den mittleren Statuen (ca. 2 Blöcke hoch)
+  follow-range: 40            # so weit suchen und verfolgen sie Spieler
+  experience: 5               # Erfahrung beim Tod (sonst keine Beute)
+  angel:
+    light-balls:              # v0, betender Engel: Fernkampf, hält Abstand
+      damage: 5
+      speed: 0.4              # Blöcke pro Tick (8 pro Sekunde)
+      range: 22
+      min-seconds: 2.5
+      max-seconds: 4
+      keep-distance-min: 6    # kommt man näher, weicht er zurück ...
+      keep-distance-max: 12   # ... ist man weiter weg, kommt er näher
+    shockwave:                # v1, verhüllte Gestalt: heilige Druckwelle
+      damage: 3
+      radius: 5.5
+      knockback: 1.4
+      trigger-distance: 3.5   # löst aus, sobald ein Spieler so nah ist
+      min-seconds: 5
+      max-seconds: 7
+    sword:                    # v2, Wächter-Engel: Nahkampf
+      damage: 7
+      reach: 2.8
+      cooldown-seconds: 1.4
+  devil:
+    claws:                    # v0, Bock-Dämon: Nahkampf
+      damage: 6
+      reach: 2.6
+      cooldown-seconds: 1.1
+    fire-ring:                # v1, Wasserspeier: Feuerkreis, der sich ausdehnt (darüber springen oder Abstand halten)
+      damage: 5
+      radius: 7.5
+      speed: 0.28             # so schnell wächst der Ring (Blöcke pro Tick)
+      trigger-distance: 5
+      burn-seconds: 4
+      min-seconds: 6
+      max-seconds: 8
+    fire-trail:               # v2, gefallener Engel: Sprint mit brennender Spur
+      contact-damage: 5       # wer beim Sprint getroffen wird
+      trail-damage: 2         # wer in der Spur steht (alle halbe Sekunde)
+      length: 12              # so weit sprintet er höchstens
+      speed: 0.7
+      min-distance: 4         # sprintet nur auf Spieler in diesem Abstand
+      max-distance: 16
+      trail-seconds: 4        # so lange brennt die Spur
+      burn-seconds: 4
+      min-seconds: 5
+      max-seconds: 7
+
+# Bosskämpfe (Phase 6.4) in den Kathedralen. Betritt jemand im Überlebensmodus die Arena (Chor hinter dem Lettner),
+# schließt sich nach kurzer Zeit das Tor und der Boss erscheint. Ophaniel seit 6.5, Beelzebub seit 6.6.
+bosses:
+  start-delay-seconds: 5        # nach dem Betreten der Arena, bis sich das Tor schließt
+  fail-grace-seconds: 2         # so lange darf die Arena leer sein, dann ist der Kampf gescheitert
+  return-delay-seconds: 2       # Pause nach einer besiegten Welle, bis der Boss zurückkehrt
+  attack-pause-seconds: [4, 2.5, 1.5]   # Pause zwischen zwei Angriffen in Phase 1, 2, 3
+  speed: [0.22, 0.27, 0.32]     # Laufgeschwindigkeit in Phase 1, 2, 3
+  wave-1:                       # bei 2/3 Leben
+    base: 3
+    per-extra-player: 1
+  wave-2:                       # bei 1/3 Leben
+    base: 6
+    per-extra-player: 2
+  return-slam-radius-factor: 1.8  # Rückkehr mit Wucht: Druckwelle bzw. Feuerring so viel größer
+  bossbar-range: 90             # so weit um die Arena sieht man die Bossleiste
+  ophaniel:                     # Phase 6.5: Ringe voller Augen, immun gegen Wurftränke
+    health: 400
+    experience: 200
+    ring-diameter: 5.2          # Durchmesser des äußeren Rings (Blöcke); die inneren sind 73 % und 50 % groß
+    hover-height: 2.8           # so hoch schwebt die Ringmitte über dem Arenaboden
+    drift-speed: [0.06, 0.09, 0.12]     # Blöcke pro Tick in Phase 1, 2, 3
+    teleport-seconds: [16, 12, 6]       # so oft teleportiert er sich
+    light-ball-damage: 6        # Leuchtkugeln (Phase 1: eine, Phase 2: zwei, Phase 3: drei hintereinander)
+    light-ball-speed: 0.45
+    wave-damage: 6              # heilige Druckwelle am Boden (drüber springen oder Abstand halten)
+    wave-radius: 9
+    wheel-damage: 8             # das Rad löst sich (ab Phase 2)
+    wheel-range: 18
+    pillar-damage: 9            # Lichtsäulen (ab Phase 2), Anzahl in Phase 1, 2, 3
+    pillar-count: [3, 4, 5]
+    shield-seconds: 5           # Schutzwirbel (ab Phase 2): Geschosse prallen ab
+    gaze-damage: 4              # Blick des Wächters (Phase 3), alle 0,4 s im Strahl
+    gaze-seconds: 4
+    eyes-damage: 3              # Alle Augen öffnen sich (Phase 3): wer hinsieht, alle 0,25 s
+    eyes-seconds: 4
+    blind-seconds: 2.5
+  beelzebub:                    # Phase 6.6: Codex-Gigas-Teufel, schnell, immun gegen Feuer und Lava
+    health: 400
+    experience: 200
+    scale: 1.35                 # Größe (1 = gut 3 Blöcke hoch mit Hörnern), Trefferbox wächst mit
+    damage-multiplier: 1.0      # Faktor auf alle Angriffe unten
+    speed: [0.27, 0.32, 0.37]   # Laufgeschwindigkeit in Phase 1, 2, 3
+    claw-damage: 9              # Klauen (Nahkampf)
+    claw-reach: 3.6
+    fireball-damage: 6          # Feuerbälle (Phase 1: einer, 2: zwei, 3: drei), Splash halb so stark
+    fireball-speed: 0.55
+    fireball-count: [1, 2, 3]
+    tongue-damage: 5            # Zungenpeitsche
+    tongue-range: 10
+    tongue-slow-seconds: 2
+    flies-damage: 2             # Fliegenschwärme (ab Phase 2): verfolgen Spieler, zwei Schläge lösen einen auf
+    flies-speed: 0.24           # etwas langsamer als Sprinten
+    flies-swarms: [2, 3, 4]
+    flies-seconds: 7
+    trail-length: 16            # Feuerschweif (ab Phase 2): so weit sprintet er
+    charge-damage: 12           # Ansturm (ab Phase 2)
+    charge-speed: 0.9
+    charge-range: 26
+    stun-seconds: 3             # gegen Wand oder Säule gerannt: so lange benommen ...
+    stun-damage-factor: 1.5     # ... und nimmt so viel mehr Schaden
+    geyser-damage: 8            # Lavageysire (Phase 3), Anzahl der Risslinien in Phase 1, 2, 3
+    geyser-lines: [3, 4, 5]
+    geyser-length: 16
+    chain-damage: 4             # Höllenketten (Phase 3): ziehen einen Spieler heran
+    chain-range: 20
+    chain-pull: 0.55
+    chain-seconds: 2.5
+    cloud-seconds: 6            # Fliegenwolke (Phase 3): unsichtbar, Blindheit im Umkreis
+    cloud-radius: 9
+
+# Belohnungen der Bosse (Phase 6.7). Jeder Gegenstand existiert pro Server genau einmal (gespeichert in rewards.json).
+# Belohnungen gehen nicht verloren: Sie brennen nicht, verschwinden nicht und kehren aus dem Nichts in die Kathedrale zurück.
+# Kopien und alte Exemplare (nach /fr reward restore) zerfallen, sobald das Plugin sie sieht.
+rewards:
+  wings:                        # Schwingen des Ophanim: Elytra ohne Abnutzung, bleiben beim Tod erhalten
+    rescue-seconds: 8           # Aufwind im Himmel: so lange höchstens, danach direkt an die Inselkante
+    rescue-speed: 1.1           # Blöcke pro Tick
+  eye:                          # Auge des Ophanim: Leuchtball mit Flächenschaden
+    damage: 6
+    radius: 2.5
+    speed: 0.7                  # Blöcke pro Tick (gerade, etwas langsam)
+    range: 40
+    cooldown-seconds: 3
+  sword:                        # Schwert des Beelzebub: Klaue mit Feuerschaden, Rechtsklick = Feuerschweif
+    damage: 9                   # Angriffsschaden (Netheritschwert: 8)
+    attack-speed: 1.6
+    burn-seconds: 6             # so lange brennt ein getroffenes Ziel
+    trail-length: 14            # Feuerschweif: so viele Blöcke weit
+    trail-seconds: 3            # so lange brennt jedes Stück
+    trail-damage: 3             # alle 0,5 s im Feuer
+    cooldown-seconds: 5
+  heart:                        # Herz des Beelzebub: in einer Hand
+    flee-radius: 12             # Mobs in diesem Umkreis fliehen vor dem Träger (Bosse nicht)
+    angel-countdown-factor: 0.5 # Engelsstatuen: Countdown so viel kürzer (30 statt 60 s)
+  statue-scale:                 # Größe der aufgestellten Boss-Statuen
+    ophaniel: 0.4               # Anteil am echten Ophaniel (0,4 = äußerer Ring gut 2 Blöcke)
+    beelzebub: 0.75             # Anteil an der normalen Figur (0,75 = etwa 2,3 Blöcke)

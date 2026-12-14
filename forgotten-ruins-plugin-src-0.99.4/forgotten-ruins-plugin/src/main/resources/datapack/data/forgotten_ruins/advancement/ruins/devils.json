@@ -1,0 +1,28 @@
+{
+  "parent": "forgotten_ruins:ruins/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "forgotten_ruins:trophy/teufel_v0"
+      }
+    },
+    "title": {
+      "translate": "advancement.forgotten_ruins.ruins.devils.title",
+      "fallback": "Mitglied der Sekte"
+    },
+    "description": {
+      "translate": "advancement.forgotten_ruins.ruins.devils.desc",
+      "fallback": "Sammle die Statuen aller Teufel"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

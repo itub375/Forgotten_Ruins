@@ -1,0 +1,25 @@
+{
+  "parent": "forgotten_ruins:ruins/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:candle"
+    },
+    "title": {
+      "translate": "advancement.forgotten_ruins.ruins.find_shrine.title",
+      "fallback": "Auf den Spuren eines Glaubens"
+    },
+    "description": {
+      "translate": "advancement.forgotten_ruins.ruins.find_shrine.desc",
+      "fallback": "Finde einen Altar"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

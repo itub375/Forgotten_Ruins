@@ -1,0 +1,28 @@
+{
+  "parent": "forgotten_ruins:ruins/angels",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "forgotten_ruins:trophy/engel_v0"
+      }
+    },
+    "title": {
+      "translate": "advancement.forgotten_ruins.ruins.angel.uriel.title",
+      "fallback": "Uriel"
+    },
+    "description": {
+      "translate": "advancement.forgotten_ruins.ruins.angel.uriel.desc",
+      "fallback": "Sammle die Statue von Uriel"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

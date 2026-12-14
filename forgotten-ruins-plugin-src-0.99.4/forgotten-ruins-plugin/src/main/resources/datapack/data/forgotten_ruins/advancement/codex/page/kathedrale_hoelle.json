@@ -1,0 +1,28 @@
+{
+  "parent": "forgotten_ruins:codex/chapter6",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "forgotten_ruins:codex_page_hell"
+      }
+    },
+    "title": {
+      "translate": "codex.forgotten_ruins.page.kathedrale_hoelle.title",
+      "fallback": "Colosseum Inferni"
+    },
+    "description": {
+      "translate": "advancement.forgotten_ruins.codex.page.kathedrale_hoelle.desc",
+      "fallback": "Seite im Codex, Kapitel 6"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
