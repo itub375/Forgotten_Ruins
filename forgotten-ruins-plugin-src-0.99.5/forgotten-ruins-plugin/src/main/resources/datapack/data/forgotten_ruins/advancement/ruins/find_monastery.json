@@ -1,0 +1,25 @@
+{
+  "parent": "forgotten_ruins:ruins/find_church",
+  "display": {
+    "icon": {
+      "id": "minecraft:lectern"
+    },
+    "title": {
+      "translate": "advancement.forgotten_ruins.ruins.find_monastery.title",
+      "fallback": "Gläubiger"
+    },
+    "description": {
+      "translate": "advancement.forgotten_ruins.ruins.find_monastery.desc",
+      "fallback": "Finde ein Kloster"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

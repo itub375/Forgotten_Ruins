@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": { "id": "minecraft:feather" },
+    "title": { "translate": "advancement.forgotten_ruins.stairway_to_heaven", "fallback": "Stairway to Heaven" },
+    "description": { "translate": "advancement.forgotten_ruins.stairway_to_heaven.desc", "fallback": "Durchschreite das Himmelstor" },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "portal": { "trigger": "minecraft:impossible" }
+  }
+}

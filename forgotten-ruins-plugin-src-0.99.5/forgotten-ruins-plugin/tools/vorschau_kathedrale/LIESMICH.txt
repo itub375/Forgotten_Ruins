@@ -1,0 +1,7 @@
+Vorschau der Himmelskathedrale (0.59, Paket 2A)
+1. Plugin kompilieren (tools/bauen/compile.sh)
+2. javac/java Dump.java mit Klassenpfad build/classes + Paper-Libs: java Dump blocks.txt spots.txt
+   (schreibt alle Bloecke und die Engelplaetze B/C sowie die Torzellen D)
+3. python3 make2.py -> Innenansichten per Strahlverfolgung (ray.py), ca. 20 s je Bild
+   view(G, O, org, auge(x,y,z), yaw (0 = Sueden, 180 = Norden, -90 = Osten), pitch, fov, ...)
+4. Check.java: prueft, ob alle Torzellen ausserhalb und ihre Innenseite in der Arena liegen (CathedralPlan.inArena)

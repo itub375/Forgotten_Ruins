@@ -1,0 +1,47 @@
+{
+ "gui_width": 112,
+ "gui_height": 104,
+ "styles": {
+  "tinte": {
+   "altaere_nether": "\ue200",
+   "altaere_oberwelt": "\ue201",
+   "amon": "\ue202",
+   "asmoday": "\ue203",
+   "aym": "\ue204",
+   "azrael": "\ue205",
+   "behemoth": "\ue206",
+   "camael": "\ue207",
+   "focalor": "\ue208",
+   "friedhoefe_oberwelt": "\ue209",
+   "gabriel": "\ue20a",
+   "jophiel": "\ue20b",
+   "kathedrale_himmel": "\ue20c",
+   "kathedrale_hoelle": "\ue20d",
+   "kirchen_nether": "\ue20e",
+   "kirchen_oberwelt": "\ue20f",
+   "kloster_nether": "\ue210",
+   "kloster_oberwelt": "\ue211",
+   "malphas": "\ue212",
+   "michael": "\ue213",
+   "morax": "\ue214",
+   "ophaniel": "\ue215",
+   "raphael": "\ue216",
+   "satan": "\ue217",
+   "uriel": "\ue218"
+  },
+  "holzschnitt": {
+   "behemoth": "\ue200",
+   "michael": "\ue201"
+  },
+  "pixel": {
+   "azrael": "\ue200",
+   "behemoth": "\ue201",
+   "camael": "\ue202",
+   "gabriel": "\ue203",
+   "jophiel": "\ue204",
+   "michael": "\ue205",
+   "raphael": "\ue206",
+   "uriel": "\ue207"
+  }
+ }
+}
