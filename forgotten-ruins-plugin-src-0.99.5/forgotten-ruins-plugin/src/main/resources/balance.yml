@@ -189,17 +189,17 @@ servants:
   # Phase 4: Leben und Tempo je Figur (fehlt ein Wert, gilt health bzw. speed oben). speed-factor 0.7 = 70 % Tempo.
   figures:
     engel:
-      v3: {health: 40, speed-factor: 1.0, hover-height: 5}   # Raphael (Stab): schwebt so hoch über dem Boden (außer Schwertreichweite), bewegt sich nur per Teleport
-      v4: {health: 40, speed-factor: 0.7}     # Gabriel (Trompete): langsam
-      v5: {health: 60, speed-factor: 0.75}    # Camael (Hellebarde): langsam
+      v3: {health: 45, speed-factor: 1.0, hover-height: 5}   # Raphael (Stab): schwebt so hoch über dem Boden (außer Schwertreichweite), bewegt sich nur per Teleport
+      v4: {health: 35, speed-factor: 0.7}     # Gabriel (Trompete): langsam
+      v5: {health: 90, speed-factor: 0.75}    # Camael (Hellebarde): langsam
     teufel:
       v3: {health: 45, speed-factor: 1.0}     # Focalor (Dreizack): fliegt
-      v4: {health: 75, speed-factor: 0.7}     # Morax (Keule): langsam, zäh
-      v5: {health: 35, speed-factor: 1.0}     # Malphas (klein): fliegt
+      v4: {health: 150, speed-factor: 0.6}     # Morax (Keule): langsam, zäh
+      v5: {health: 30, speed-factor: 1.2}     # Malphas (klein): fliegt
   angel:
     light-balls:                  # v0, betender Engel: Fernkampf, hält Abstand
       damage: 5
-      speed: 0.4
+      speed: 0.7
       range: 22
       min-seconds: 2.5
       max-seconds: 4
@@ -224,11 +224,11 @@ servants:
       recover-ticks: 8
     salvo:                        # D1, v0: Salve aus Lichtkugeln, wenn ein Spieler zu nah kommt
       trigger-distance: 5
-      count: 10
-      interval-ticks: 3
+      count: 16
+      interval-ticks: 4
       damage: 2
       speed: 0.7
-      spread: 0.06
+      spread: 0.08
       min-seconds: 8              # eigene Abklingzeit
       max-seconds: 12
       windup-ticks: 8
@@ -239,8 +239,8 @@ servants:
       height: 5                   # so hoch steigt er auf
       speed: 0.6                  # Flug über das Ziel je Tick
       hang-ticks: 10              # so lange hängt er über dem Ziel (Schatten am Boden)
-      impact-damage: 6
-      impact-radius: 1.6
+      impact-damage: 7
+      impact-radius: 2.6
       radius-factor: 0.8          # Druckwelle beim Aufprall (Anteil von shockwave.radius)
       min-seconds: 10
       max-seconds: 14
@@ -248,8 +248,8 @@ servants:
       recover-ticks: 16
     pull:                         # D4, v1: zieht einen weit entfernten Spieler heran
       min-distance: 12
-      range: 26
-      blocked-within: 5           # nicht, solange ein Spieler näher als 5 Blöcke ist
+      range: 16
+      blocked-within: 3           # nicht, solange ein Spieler näher als 5 Blöcke ist
       strength: 0.32
       seconds: 1.5
       min-seconds: 9
@@ -259,7 +259,7 @@ servants:
     thrust:                       # D5, v2: Stoß mit gestrecktem Schwert
       min-distance: 4
       max-distance: 10
-      speed: 0.85
+      speed: 0.9
       damage: 8
       min-seconds: 6
       max-seconds: 9
@@ -267,9 +267,9 @@ servants:
       recover-ticks: 12
     shield:                       # DI1, v3 Raphael: Schutzschild als Sphäre für einen Verbündeten (nie für sich selbst)
       range: 14                   # so weit darf der Verbündete entfernt sein (und in Sicht); zuerst der, der zuletzt getroffen wurde
-      duration-seconds: 10        # so lange hält der Schild
-      cooldown-seconds: 10        # Abklingzeit, beginnt, wenn der Schild endet
-      front-angle: 120            # Treffer aus diesem Winkel vor dem Diener werden geblockt
+      duration-seconds: 5        # so lange hält der Schild
+      cooldown-seconds: 8        # Abklingzeit, beginnt, wenn der Schild endet
+      front-angle: 360            # Treffer aus diesem Winkel vor dem Diener werden geblockt
       block: 0.5                  # Anteil des Schadens, den der Schild abfängt (0.5 = halber Schaden)
       min-seconds: 2              # kein Verbündeter da: so bald neu versuchen
       max-seconds: 3
@@ -328,7 +328,7 @@ servants:
       trigger-distance: 4.5
       seconds: 2.4                # so lange wirbelt er
       radius: 3.2
-      damage: 4                   # je Treffer, alle hit-interval-ticks
+      damage: 7                   # je Treffer, alle hit-interval-ticks
       hit-interval-ticks: 8
       knockback: 0.8
       spin-degrees: 30            # Drehung je Tick (Hellebarde waagerecht ausgestreckt)
@@ -367,13 +367,13 @@ servants:
     claws:                        # v0, Bock-Dämon: Nahkampf
       damage: 6
       reach: 2.6
-      cooldown-seconds: 1.1
+      cooldown-seconds: 0.9
       windup-ticks: 5
       recover-ticks: 8
     fire-ring:                    # v1, Wasserspeier: Feuerkreis, der sich ausdehnt
-      damage: 5
+      damage: 6
       radius: 7.5
-      speed: 0.28
+      speed: 0.35
       trigger-distance: 5
       burn-seconds: 4
       min-seconds: 6
@@ -384,7 +384,7 @@ servants:
       contact-damage: 5
       trail-damage: 2
       length: 12
-      speed: 0.7
+      speed: 1
       min-distance: 4
       max-distance: 16
       trail-seconds: 4
@@ -404,9 +404,9 @@ servants:
       recover-ticks: 16
     volcano:                      # D7, v1: Lavabrocken nach oben in alle Richtungen
       trigger-distance: 16
-      count: 8
+      count: 10
       reach: 9                    # Umkreis, in dem sie herabfallen
-      damage: 4
+      damage: 5
       radius: 1.6
       burn-seconds: 3
       min-seconds: 9
@@ -414,7 +414,7 @@ servants:
       windup-ticks: 14
       recover-ticks: 14
     breath:                       # D8, v2: Feuerstrahl
-      range: 7
+      range: 5
       angle: 22                   # halber Öffnungswinkel in Grad
       damage: 2                   # je Treffer, alle hit-interval-ticks
       hit-interval-ticks: 5
@@ -428,7 +428,7 @@ servants:
     plunge:                       # DI4, v3 Focalor: fliegt dauerhaft, Sturzflug im Bogen durch den Spieler und wieder hoch
       min-distance: 3
       max-distance: 16
-      speed: 0.9                  # Blöcke je Tick entlang des Bogens
+      speed: 1                  # Blöcke je Tick entlang des Bogens
       aim-height: 0.3             # der Bogen geht durch diese Höhe über den Füßen des Spielers
       exit-distance: 6            # endet so weit hinter dem Spieler ...
       exit-height: 4              # ... und so hoch über ihm
@@ -440,15 +440,15 @@ servants:
       hover-height-min: 3         # Flughöhe über dem Spieler, schwankt langsam
       hover-height-max: 5
       orbit-radius: 5             # kreist in diesem Abstand um den Spieler
-      orbit-speed: 0.035
-      fly-speed: 0.32
+      orbit-speed: 0.04
+      fly-speed: 0.35
       windup-ticks: 12
       recover-ticks: 2            # fliegt danach gleich weiter
     slam:                         # DI5, v4 Morax: Flächenschlag mit der Keule
       trigger-distance: 3.0
-      radius: 3.5
-      damage: 8
-      knockback: 1.0
+      radius: 4.5
+      damage: 12
+      knockback: 2.0
       min-seconds: 3
       max-seconds: 4.5
       windup-ticks: 16
@@ -458,11 +458,11 @@ servants:
       max-distance: 16
       speed: 0.7                  # Fluggeschwindigkeit (waagerecht)
       spin: 0.55                  # Drehung je Tick
-      radius: 3.0                 # Flächenschaden beim Aufprall
-      damage: 7
-      knockback: 0.9
+      radius: 5.0                 # Flächenschaden beim Aufprall
+      damage: 10
+      knockback: 2.0
       pickup-distance: 1.8
-      fetch-timeout-seconds: 12   # kommt er nicht hin, kehrt die Keule von selbst zurück
+      fetch-timeout-seconds: 8   # kommt er nicht hin, kehrt die Keule von selbst zurück
       min-seconds: 9
       max-seconds: 13
       windup-ticks: 14
@@ -1196,17 +1196,17 @@ items:
       max-speed: 1.8              # bis zu dieser Geschwindigkeit schiebt der Schub (Blöcke pro Tick)
     skin-cost-levels: 5           # BL9: Erfahrungsstufen für das Anbringen eines Skins am Amboss
     eye:                          # Auge des Ophanim
-      damage: 6                   # Linksklick: Leuchtball
+      damage: 9                   # Linksklick: Leuchtball
       radius: 2.5
-      speed: 0.7
+      speed: 1
       range: 40
-      cooldown-seconds: 3
+      cooldown-seconds: 2
       wave:                       # Rechtsklick: heilige Druckwelle (BL4)
-        damage: 5
-        radius: 6                 # so weit läuft der Lichtring
+        damage: 7
+        radius: 6.5                 # so weit läuft der Lichtring
         knockback: 1.4
         speed: 0.6                # Blöcke pro Tick
-        cooldown-seconds: 10
+        cooldown-seconds: 6
       devil-countdown-factor: 0.5 # BL5: Auge in der Hand -> Teufelsstatuen erwachen nach diesem Anteil des Countdowns
     sword:                        # Keule des Satans (Kennung bleibt "sword")
       damage: 9
@@ -1223,9 +1223,9 @@ items:
         rays: 5                   # Magma-Risse in so viele Richtungen (erster in Blickrichtung)
         length: 5                 # Länge jedes Risses (0.90: vorher 8)
         crater: 1.5               # Krater unter dem Spieler (Radius)
-        radius: 3.5               # Schlag trifft Wesen in diesem Umkreis
-        damage: 8
-        knockback: 1.0
+        radius: 4.5               # Schlag trifft Wesen in diesem Umkreis
+        damage: 12
+        knockback: 1.5
     heart:
       flee-radius: 12
       angel-countdown-factor: 0.5
@@ -1277,7 +1277,7 @@ items:
       heart-level-factor: 0.75    # benötigtes Erfahrungslevel zum Einschüchtern (0,75 = 25 % weniger, gerundet)
     skull:                        # TP6 (0.86): Helm mit Schädel des Satans (Skin) – nur solange er getragen wird
       lava-heal: 2                # in Lava: so viele Lebenspunkte je Intervall heilen (2 = 1 Herz), statt zu brennen
-      lava-heal-interval-seconds: 1
+      lava-heal-interval-seconds: 2
       swim-speed: 0.16            # Schwimmen in Lava (Blöcke pro Tick), wie im Wasser per Blickrichtung
       sprint-swim-speed: 0.26     # beim Sprinten
       sink-speed: 0.03            # ohne Eingabe sinkt man so langsam ab (0 = schweben)
@@ -1309,7 +1309,7 @@ enchantments:
 # Beute
 # =====================================================================================================================
 loot:
-  decay-potion-chance-church: 0.20
+  decay-potion-chance-church: 0.25
   decay-potion-max-per-church: 2
   decay-potion-chance-shrine: 0.15
   holy-bell-chance: 0.05
@@ -1317,7 +1317,7 @@ loot:
   maps:
     max-per-site: 1               # höchstens so viele Karten pro Ort, egal welche (Friedhof, Kirche, Tor)
     chain-chance: 0.50            # KL3 Kartenkette: Chance je Ort, immer zum nächstgrößeren Ort (Altar → Friedhof → Kirche; im Nether Altar → Kirche → Kloster)
-    gate-chance: 0.10             # nur ohne Klöster: jede Kirchentruhe, Karte zum Himmels- oder Höllentor (sonst bringen Michael und Behemoth die Karten)
+    gate-chance: 0.00             # nur ohne Klöster: jede Kirchentruhe, Karte zum Himmels- oder Höllentor (sonst bringen Michael und Behemoth die Karten)
   caps:                           # Obergrenzen je Ebene und Ort (über alle Truhen dieser Ebene zusammen)
     ruined_chapel:
       golden-apples: 1
@@ -1344,15 +1344,15 @@ michael:
   scale: 1.0                      # Größe der Figur (1.0 = gut 3,3 Blöcke bis zum Scheitel, mit Flügeln knapp 4)
   hitbox-scale: 1.7               # Trefferbox (Zombie, 1.0 = 2 Blöcke hoch)
   health: 400                     # 0.83 (Tabelle): Grundleben bei 1 Spieler (mehr Spieler: player-scaling)
-  speed: 0.23                     # Laufgeschwindigkeit (Zombie 0.23)
-  sword-damage: 8                 # Schwertschlag
+  speed: 0.30                     # Laufgeschwindigkeit (Zombie 0.23)
+  sword-damage: 12                 # Schwertschlag
   sword-reach: 4.0                # Blöcke
   sword-cooldown: 1.5             # Sekunden zwischen zwei Schlägen
   wave-damage: 10                 # Heilige Druckwelle
-  wave-radius: 6.0                # Blöcke (Ring wächst in 0,4 s bis hierhin; drüberspringen geht)
+  wave-radius: 6.5                # Blöcke (Ring wächst in 0,4 s bis hierhin; drüberspringen geht)
   wave-cooldown: 10               # Sekunden
-  shield-seconds: 4               # Schildblock hält so lange (blockt alles von vorn)
-  shield-cooldown: 8              # Sekunden Pause danach
+  shield-seconds: 3               # Schildblock hält so lange (blockt alles von vorn)
+  shield-cooldown: 6              # Sekunden Pause danach
   shield-angle: 120               # Grad vor ihm, die der Schild abdeckt
   awaken-seconds: 2               # Erwachen, bevor er angreift
   fail-seconds: 3                 # so lange kein Kämpfer mehr in der Halle -> Niederlage, alles setzt sich zurück
@@ -1373,16 +1373,16 @@ behemoth:
   hitbox-scale: 2.0               # Trefferbox (Zombie, 1.0 = 2 Blöcke hoch)
   health: 400                     # 0.83 (Tabelle): Grundleben bei 1 Spieler (mehr Spieler: player-scaling)
   speed: 0.18                     # Laufgeschwindigkeit (Zombie 0.23, Michael 0.23): schwer und langsam
-  axe-damage: 10                  # Axtschlag
+  axe-damage: 15                  # Axtschlag
   axe-reach: 4.5                  # Blöcke
   axe-cooldown: 1.8               # Sekunden zwischen zwei Schlägen
-  fire-damage: 3                  # Flammenkegel: Schaden alle 0,25 s, dazu brennen
+  fire-damage: 4                  # Flammenkegel: Schaden alle 0,25 s, dazu brennen
   fire-range: 7.0                 # Blöcke
-  fire-angle: 50                  # Öffnung des Kegels in Grad
+  fire-angle: 70                  # Öffnung des Kegels in Grad
   fire-seconds: 2                 # so lange speit er
   fire-cooldown: 9                # Sekunden
-  stomp-damage: 8                 # Bodenstampfer: Treffer bei der Landung
-  stomp-radius: 3.5               # Blöcke um den Landepunkt
+  stomp-damage: 12                 # Bodenstampfer: Treffer bei der Landung
+  stomp-radius: 5.5               # Blöcke um den Landepunkt
   crack-damage: 6                 # wer auf einem aufreißenden Magma-Riss steht (danach wirkt das Magma selbst)
   crack-count: 7                  # Risse sternförmig
   crack-length: 8                 # Blöcke je Riss
@@ -1441,14 +1441,14 @@ codex:
 
 anhaenger:                        # TP1 (0.76): Kreuzritter und Satanisten, Dorfbewohner-Berufe mit eigenem Buchstand
   kreuzritter:
-    chance: 0.2                   # Chance je Dorf auf einen Engelsstand mit Kreuzrittern (0 = nie)
+    chance: 0.4                   # Chance je Dorf auf einen Engelsstand mit Kreuzrittern (0 = nie)
     max: 3                        # 1 bis so viele Kreuzritter je Dorf
     leash: 24                     # so weit (Blöcke) laufen sie höchstens vom Stand weg
   satanist:
-    chance: 0.2                   # Chance je kaputtem Portal (Oberwelt und Nether, nicht im Meer) auf einen Teufelsstand
+    chance: 0.6                   # Chance je kaputtem Portal (Oberwelt und Nether, nicht im Meer) auf einen Teufelsstand
     max: 2                        # 1 bis so viele Satanisten je Portal
     leash: 10
-  servant-chance: 0.05            # Schlägt ein Spieler einen Anhänger: so wahrscheinlich erscheint ein Engel bzw. Teufel
+  servant-chance: 0.10            # Schlägt ein Spieler einen Anhänger: so wahrscheinlich erscheint ein Engel bzw. Teufel
   servant-figures:                # welche Diener dann erscheinen können (v0–v5)
     engel: [0, 1, 2, 3, 4, 5]
     teufel: [0, 1, 2, 3, 4, 5]
@@ -1466,7 +1466,7 @@ anhaenger:                        # TP1 (0.76): Kreuzritter und Satanisten, Dorf
   skin-chest-chance: 1.0          # TP1b: Codex-Einband in der Truhe des Mini-Bosses (Michael → Satanist, Behemoth → Kreuzritter)
   trades:                         # Preise in Smaragden (höchstens 64), max-uses bis zum Nachschub, xp = Handels-XP des Anhängers
     codex:                        # Stufe 1: Codex (+ 1 Buch); nur wer noch keinen hat, kann ihn an sich binden
-      emeralds: 10
+      emeralds: 1
       max-uses: 3
       xp: 10
     decay:                        # Stufe 2: Trank des Zerfalls

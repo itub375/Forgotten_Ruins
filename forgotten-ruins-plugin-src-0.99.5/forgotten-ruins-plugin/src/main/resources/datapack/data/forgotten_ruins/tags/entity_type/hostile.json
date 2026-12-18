@@ -44,6 +44,10 @@
     {
       "id": "minecraft:zombie_nautilus",
       "required": false
+    },
+    {
+      "id": "minecraft:frostbite",
+      "required": false
     }
   ]
 }

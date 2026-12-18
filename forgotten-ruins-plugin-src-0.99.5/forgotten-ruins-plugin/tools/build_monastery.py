@@ -953,6 +953,22 @@ for k, (n, p, nb) in list(grid.items()):                  # Altersstufen gueltig
 # ======================================================================= DAECHER SETZEN
 place_roofs(roof_stair, roof_block, keys={k for k in ROOF if k not in CHURCH_ROOF})
 place_roofs(roof_stair, roof_block, keys=CHURCH_ROOF)
+# 0.99.5: Spalt zwischen Wirtschaftsfluegel und Konvent schliessen. Ueber der Ostmauer des Wirtschaftsfluegels (x = -1)
+# lag kein Dach: dort gilt die hoehere Traufe des Konvents, darunter blieb ein 1 Block breiter Schlitz bis zur Mauer.
+# Jetzt laeuft das Dach des Wirtschaftsfluegels bis an die Konventmauer, die Stelle darunter wird Mauerwerk, und
+# zwischen Dach und Konvent-Traufe wird die Fuge mit Putz geschlossen.
+_wx = WI[1]
+_rs = random.getstate()                                   # Zufallsfolge danach unveraendert lassen
+for z in range(WI[2], WI[3] + 1):
+    hw = G + 7 + min(z - (WI[2] - 1), (WI[3] + 1) - z)        # Hoehe des Walmdachs ohne Ostwalm
+    he = ROOF.get((_wx, z), hw)                                # Konvent-Traufe (oder der eigene First)
+    for y in range(G + 8, hw): P(_wx, y, z, plaster())
+    nb = Pget(_wx - 1, hw, z)                                  # Dachhaut wie der westliche Nachbar
+    if nb is not None and nb[0] != "minecraft:air": P(_wx, hw, z, nb[0], dict(nb[1]))
+    else: P(_wx, hw, z, roof_block())
+    for y in range(hw + 1, he):
+        if is_air(Pget(_wx, y, z)) or Pget(_wx, y, z) is None: P(_wx, y, z, plaster())
+random.setstate(_rs)
 # Gauben auf den Konventdaechern (Hof- und Aussenseite), Kamine
 def dormer(x, z, f):
     """Gaube 3 breit auf der Dachseite, die nach f zeigt (Fenster schaut nach f)."""
@@ -1711,6 +1727,23 @@ def clear_ruin_leftovers(box, margin=2):
 print("Einsturz-Reste entfernt (fest, lose):", clear_ruin_leftovers(CZONE))
 fs.fix(grid)
 fs.fix_stairs(grid)                                       # 0.99.2: fehlende erste/letzte Stufen
+
+# ======================================================================= 0.99.5: TRUHEN FALLEN AUF DEN BODEN
+# Im Einsturz (Ostfluegel) brach der Boden des Obergeschosses unter einer Zimmertruhe weg, die Truhe schwebte.
+# Jede Truhe ohne festen Block darunter faellt jetzt bis auf den naechsten festen Block (Boden, Schutt).
+_dropped = 0
+for i, (x, y, z, t, f) in enumerate(CHESTS):
+    gx, gz = x + OX, z + OZ
+    if solid(grid.get((gx, y - 1, gz))): continue
+    chest_state = grid.get((gx, y, gz))
+    grid[(gx, y, gz)] = ("minecraft:air", {}, None)
+    ny = y - 1
+    while ny > G + 1 and not solid(grid.get((gx, ny - 1, gz))): ny -= 1
+    grid[(gx, ny, gz)] = chest_state
+    CHESTS[i] = (x, ny, z, t, f)
+    _dropped += 1
+    print("  Truhe gefallen:", (x, y, z), "->", ny)
+print("0.99.5 Truhen auf den Boden gefallen:", _dropped)
 
 # ======================================================================= LUECKEN FUELLEN
 _xs, _ys, _zs = zip(*grid.keys())
