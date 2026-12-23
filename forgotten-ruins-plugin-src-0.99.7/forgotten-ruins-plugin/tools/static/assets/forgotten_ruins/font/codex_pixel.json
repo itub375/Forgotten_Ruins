@@ -1,0 +1,82 @@
+{
+ "providers": [
+  {
+   "type": "space",
+   "advances": {
+    " ": 4
+   }
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/pixel/azrael.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue200"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/pixel/behemoth.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue201"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/pixel/camael.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue202"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/pixel/gabriel.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue203"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/pixel/jophiel.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue204"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/pixel/michael.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue205"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/pixel/raphael.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue206"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "forgotten_ruins:codex/pixel/uriel.png",
+   "height": 104,
+   "ascent": 7,
+   "chars": [
+    "\ue207"
+   ]
+  }
+ ]
+}

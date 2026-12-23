@@ -1,0 +1,11 @@
+name: ForgottenRuins
+version: '${version}'
+main: de.patrick.forgottenruins.ForgottenRuinsPlugin
+bootstrapper: de.patrick.forgottenruins.ForgottenRuinsBootstrap
+api-version: '26.3'
+description: Verfallene Kirchen, Waldaltäre und Statuen, die sich nur bewegen, wenn niemand hinsieht.
+authors: [Patrick]
+permissions:
+  forgottenruins.admin:
+    description: Testbefehle (/fr)
+    default: op

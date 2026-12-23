@@ -1,0 +1,28 @@
+{
+  "parent": "forgotten_ruins:codex/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "forgotten_ruins:codex"
+      }
+    },
+    "title": {
+      "translate": "advancement.forgotten_ruins.codex.complete.title",
+      "fallback": "Vollständiger Codex"
+    },
+    "description": {
+      "translate": "advancement.forgotten_ruins.codex.complete.desc",
+      "fallback": "Trage alle 55 Seiten ein"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

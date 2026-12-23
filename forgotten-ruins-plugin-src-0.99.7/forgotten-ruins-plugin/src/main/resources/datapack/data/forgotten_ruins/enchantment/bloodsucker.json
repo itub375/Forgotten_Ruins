@@ -1,0 +1,22 @@
+{
+  "anvil_cost": 4,
+  "description": {
+    "translate": "enchantment.forgotten_ruins.bloodsucker"
+  },
+  "exclusive_set": "#forgotten_ruins:exclusive_set/statue_slayer",
+  "max_cost": {
+    "base": 65,
+    "per_level_above_first": 9
+  },
+  "max_level": 5,
+  "min_cost": {
+    "base": 15,
+    "per_level_above_first": 9
+  },
+  "primary_items": "#forgotten_ruins:melee_weapons",
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#forgotten_ruins:melee_weapons",
+  "weight": 1
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "forgotten_ruins:statue_touch",
+    "forgotten_ruins:statue_touch_engel",
+    "forgotten_ruins:statue_touch_teufel",
+    "forgotten_ruins:heaven_fall"
+  ]
+}

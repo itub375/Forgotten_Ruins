@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "forgotten_ruins:codex"
+      }
+    },
+    "title": {
+      "translate": "advancement.forgotten_ruins.codex.root.title",
+      "fallback": "Codex Fidei Oblitae"
+    },
+    "description": {
+      "translate": "advancement.forgotten_ruins.codex.root.desc",
+      "fallback": "Trage gefundene Seiten in deinen Codex ein"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:block/dark_oak_planks"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "forgotten_ruins:codex/chapter2",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "forgotten_ruins:codex_page_heaven"
+      }
+    },
+    "title": {
+      "translate": "codex.forgotten_ruins.page.kloster_oberwelt.title",
+      "fallback": "Monasteria Mundi Superi"
+    },
+    "description": {
+      "translate": "advancement.forgotten_ruins.codex.page.kloster_oberwelt.desc",
+      "fallback": "Seite im Codex, Kapitel 2"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

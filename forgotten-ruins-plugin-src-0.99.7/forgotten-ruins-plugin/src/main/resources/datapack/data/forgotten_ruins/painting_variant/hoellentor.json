@@ -1,0 +1,15 @@
+{
+  "asset_id": "forgotten_ruins:hoellentor",
+  "width": 9,
+  "height": 7,
+  "title": {
+    "translate": "painting.forgotten_ruins.hoellentor.title",
+    "fallback": "Das Höllentor",
+    "color": "yellow"
+  },
+  "author": {
+    "translate": "painting.forgotten_ruins.hoellentor.author",
+    "fallback": "Ein namenloser Sektierer",
+    "color": "gray"
+  }
+}

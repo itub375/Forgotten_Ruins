@@ -1,0 +1,28 @@
+{
+  "parent": "forgotten_ruins:codex/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "forgotten_ruins:codex_page_heaven"
+      }
+    },
+    "title": {
+      "translate": "codex.forgotten_ruins.chapter.highest_guardian",
+      "fallback": "Oberster Wächter"
+    },
+    "description": {
+      "translate": "advancement.forgotten_ruins.codex.chapter4.desc",
+      "fallback": "Kapitel 4"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
