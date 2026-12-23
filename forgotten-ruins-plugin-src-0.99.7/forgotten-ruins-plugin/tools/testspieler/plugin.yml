@@ -1,0 +1,5 @@
+name: FRTest
+main: t.T
+version: "1"
+api-version: "26.3"
+depend: [ForgottenRuins]
